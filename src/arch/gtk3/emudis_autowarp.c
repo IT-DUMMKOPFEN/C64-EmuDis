@@ -32,18 +32,20 @@
 #include "vsync.h"
 
 #include "emudis.h"
+#include "emudis_hooks.h"
 
 #define AW_UNITS        4
 #define AW_TICK_MS      100
 #define AW_START_MS     200     /* busy this long -> warp on (ignore blips) */
 #define AW_STOP_MS      700     /* idle this long -> warp off */
 #define AW_LED_MIN      100     /* LED brightness (0..1000) that counts as on */
+#define AW_RESET_GRACE_MS 2500  /* ignore the drives this long after a reset/start */
 
 static volatile int aw_led[AW_UNITS][2];
-static volatile gint64 aw_last_track_us = 0;   /* last head movement */
+static volatile gint64 aw_last_track_us = G_MININT64 / 2;   /* last head movement */
 static volatile int aw_tape_motor[2];
 static volatile int aw_tape_counter[2] = { -1, -1 };
-static volatile gint64 aw_last_tape_us = 0;      /* last tape counter change */
+static volatile gint64 aw_last_tape_us = G_MININT64 / 2;    /* last tape counter change */
 
 static int aw_enabled = 1;          /* resource "EmuDisAutoWarp" */
 static bool aw_warp_by_us = false;  /* we switched warp on */
@@ -51,6 +53,8 @@ static bool aw_user_override = false; /* user switched our warp off */
 static gint64 aw_busy_since = 0;
 static gint64 aw_idle_since = 0;
 static guint aw_timer = 0;
+static int aw_reset_seen = -1;
+static gint64 aw_grace_until = 0;
 
 /* --- called from the status bar (emulation thread) --------------------- */
 
@@ -62,9 +66,21 @@ void emudis_autowarp_note_led(unsigned int unit, unsigned int drive,
     }
 }
 
-void emudis_autowarp_note_track(unsigned int unit)
+/* the status bar also reports the track when the emulator starts or a drive
+   is reset or switched on; only a real head movement (a different track
+   than before on the same unit) means the drive is working. Counting the
+   first report switched warp on for about a second after every start. */
+static int aw_track[AW_UNITS] = { -1, -1, -1, -1 };
+
+void emudis_autowarp_note_track(unsigned int unit, unsigned int half_track)
 {
-    aw_last_track_us = g_get_monotonic_time();
+    if (unit >= AW_UNITS) {
+        return;
+    }
+    if (aw_track[unit] >= 0 && aw_track[unit] != (int)half_track) {
+        aw_last_track_us = g_get_monotonic_time();
+    }
+    aw_track[unit] = (int)half_track;
 }
 
 void emudis_autowarp_note_tape_motor(int port, int motor)
@@ -91,6 +107,18 @@ static bool aw_busy(gint64 now)
     int u, d;
     bool led = false;
     gint64 since_track = now - aw_last_track_us;
+
+    /* after the start and every reset the 1541 lights its LED and moves its
+       head while it initialises: that is no loading (it switched warp on
+       for about a second, and a program dropped in that moment ran too
+       fast) */
+    if (emudis_reset_count != aw_reset_seen) {
+        aw_reset_seen = emudis_reset_count;
+        aw_grace_until = now + AW_RESET_GRACE_MS * 1000;
+    }
+    if (now < aw_grace_until) {
+        return (now - aw_last_tape_us) < 3000 * 1000;
+    }
 
     for (u = 0; u < AW_UNITS; u++) {
         for (d = 0; d < 2; d++) {

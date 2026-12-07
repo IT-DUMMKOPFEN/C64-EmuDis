@@ -143,7 +143,7 @@ void emudis_show_manual(void);
 /* warp while loading (emudis_autowarp.c) */
 void emudis_autowarp_note_led(unsigned int unit, unsigned int drive,
                               unsigned int pwm1, unsigned int pwm2);
-void emudis_autowarp_note_track(unsigned int unit);
+void emudis_autowarp_note_track(unsigned int unit, unsigned int half_track);
 void emudis_autowarp_note_tape_motor(int port, int motor);
 void emudis_autowarp_note_tape_counter(int port, int counter);
 int  emudis_autowarp_resources_init(void);

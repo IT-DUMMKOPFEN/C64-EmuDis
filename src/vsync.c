@@ -72,6 +72,7 @@
 
 /* C64-EmuDis: set by c64/c64turbo.c (see emudis_hooks.h) */
 void (*emudis_turbo_info)(emudis_turbo_info_t *info) = NULL;
+volatile int emudis_reset_count = 0;
 #include "vsyncapi.h"
 
 #include "ui.h"

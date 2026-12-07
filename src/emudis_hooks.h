@@ -22,4 +22,9 @@ typedef struct emudis_turbo_info_s {
 
 extern void (*emudis_turbo_info)(emudis_turbo_info_t *info);
 
+/* counts machine resets (machine.c); the UI uses it to ignore the drive
+   activity right after a reset or the start (the 1541 moves its head and
+   lights its LED when it is reset). Defined in vsync.c. */
+extern volatile int emudis_reset_count;
+
 #endif

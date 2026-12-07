@@ -3261,7 +3261,7 @@ void ui_display_drive_track(unsigned int drive_number,
                             unsigned int half_track_number,
                             unsigned int drive_side)
 {
-    emudis_autowarp_note_track(drive_number);   /* C64-EmuDis: warp while loading */
+    emudis_autowarp_note_track(drive_number, half_track_number);   /* C64-EmuDis: warp while loading */
 
     ui_sb_state_t *sb_state;
     int doubleside, dualdrive;

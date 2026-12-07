@@ -52,6 +52,7 @@
 #include "log.h"
 #include "machine-video.h"
 #include "machine.h"
+#include "emudis_hooks.h"
 #include "maincpu.h"
 #include "mem.h"
 #include "monitor.h"
@@ -248,6 +249,8 @@ extern log_t maincpu_log;   /* FIXME: where should this live? */
 void machine_reset(void)
 {
     log_message(maincpu_log, "RESET.");
+
+    emudis_reset_count++;   /* C64-EmuDis (see emudis_hooks.h) */
 
     is_jammed = false;
 
