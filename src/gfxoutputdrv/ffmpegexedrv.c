@@ -949,7 +949,9 @@ static int start_ffmpeg_executable(void)
                 "-s %dx%d "                         /* size */
                 /*"-readrate_initial_burst 0 "*/        /* no initial burst read */
                 /*"-readrate 1 "*/                      /* Read input at native frame rate */
-                "-thread_queue_size 512 "
+                /* C64-EmuDis: no "-thread_queue_size": newer ffmpeg versions (e.g.
+                   Homebrew 8.x) only accept it as an output option and then
+                   refused to start, no video was recorded */
 #ifdef VICE_IS_SERVER
                 "-i tcp://127.0.0.1:%d "
 #else
@@ -970,7 +972,6 @@ static int start_ffmpeg_executable(void)
                     "-ac %d "                       /* input audio channels */
                     "-ar %d "                       /* input audio stream sample rate */
                     "-ss %d "                       /* skip seconds at start */
-                    "-thread_queue_size 512 "
 #ifdef VICE_IS_SERVER
                     "-i tcp://127.0.0.1:%d "
 #else
