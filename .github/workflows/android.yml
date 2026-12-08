@@ -87,7 +87,8 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         with:
           files: dist/*.apk
-          prerelease: true
+          prerelease: false
+          make_latest: true
 
       - uses: actions/upload-artifact@v4
         if: failure()

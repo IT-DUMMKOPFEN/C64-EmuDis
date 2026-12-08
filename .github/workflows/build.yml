@@ -371,7 +371,8 @@ jobs:
             artifacts/*.dmg
             artifacts/*.tar.gz
             artifacts/*.AppImage
-          prerelease: true
+          prerelease: false
+          make_latest: true
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
           name: C64-EmuDis ${{ inputs.release_tag || github.ref_name }}
