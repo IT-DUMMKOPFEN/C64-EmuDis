@@ -60,6 +60,7 @@ from the VICE 3.11 grammar).
 | `src/arch/sdl/x64sc_ui.c` | Android/SDL menu "CPU turbo (C64-EmuDis)" |
 | `src/screenshot.c/.h` | `screenshot_save_no_border()`: only the 320x200 graphics area (VIC-II) |
 | `src/machine.c`, `src/vsync.c` | `emudis_reset_count`: warp while loading ignores the 1541 initialising after a start or reset |
+| `src/arch/shared/archdep_serial_control_list.c` | Android: no serial port list (`glob()` needs API 28, the app targets API 24) |
 | `src/log.c` | log without colours to stdout also when the log file could not be opened (crash) |
 | `src/arch/sdl/uimenu.c/.h`, `src/arch/sdl/uimon.c` | Android: the keyboard stays open while the monitor is open (it was hidden and shown again for every key); the C64 keyboard overlay types into the menu and the monitor |
 | `src/monitor/monitor.c`, `mon_command.c` | Android: monitor command `quit` (q) leaves the monitor like `exit` instead of ending the app |

@@ -94,7 +94,8 @@ char **archdep_serial_control_list(void)
     return list;
 }
 
-#elif defined(UNIX_COMPILE)
+/* C64-EmuDis: glob() needs Android API 28, the Android app targets API 24 */
+#elif defined(UNIX_COMPILE) && !(defined(__ANDROID__) && __ANDROID_API__ < 28)
 
 #include <glob.h>
 
