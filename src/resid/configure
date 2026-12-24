@@ -3264,7 +3264,7 @@ if test ${enable_arch+y}
 then :
   enableval=$enable_arch;
 else $as_nop
-  enable_arch=yes
+  enable_arch=no
 fi
 
 

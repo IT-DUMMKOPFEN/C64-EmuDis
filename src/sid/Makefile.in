@@ -113,16 +113,16 @@ libsid_a_AR = $(AR) $(ARFLAGS)
 libsid_a_DEPENDENCIES = $(am__DEPENDENCIES_1)
 am_libsid_a_OBJECTS = catweaselmkiii.$(OBJEXT) fastsid.$(OBJEXT) \
 	hardsid.$(OBJEXT) parsid.$(OBJEXT) usbsid.$(OBJEXT) \
-	sid-cmdline-options.$(OBJEXT) sid-resources.$(OBJEXT) \
-	sid-snapshot.$(OBJEXT) sid.$(OBJEXT)
+	residfp.$(OBJEXT) sid-cmdline-options.$(OBJEXT) \
+	sid-resources.$(OBJEXT) sid-snapshot.$(OBJEXT) sid.$(OBJEXT)
 libsid_a_OBJECTS = $(am_libsid_a_OBJECTS)
 libsid_dtv_a_AR = $(AR) $(ARFLAGS)
 @HAVE_RESID_TRUE@am__DEPENDENCIES_2 = resid-dtv.o
 libsid_dtv_a_DEPENDENCIES = $(am__DEPENDENCIES_2)
 am__objects_1 = catweaselmkiii.$(OBJEXT) fastsid.$(OBJEXT) \
 	hardsid.$(OBJEXT) parsid.$(OBJEXT) usbsid.$(OBJEXT) \
-	sid-cmdline-options.$(OBJEXT) sid-resources.$(OBJEXT) \
-	sid-snapshot.$(OBJEXT) sid.$(OBJEXT)
+	residfp.$(OBJEXT) sid-cmdline-options.$(OBJEXT) \
+	sid-resources.$(OBJEXT) sid-snapshot.$(OBJEXT) sid.$(OBJEXT)
 am_libsid_dtv_a_OBJECTS = $(am__objects_1)
 libsid_dtv_a_OBJECTS = $(am_libsid_dtv_a_OBJECTS)
 AM_V_P = $(am__v_P_@AM_V@)
@@ -143,7 +143,8 @@ am__maybe_remake_depfiles = depfiles
 am__depfiles_remade = ./$(DEPDIR)/catweaselmkiii.Po \
 	./$(DEPDIR)/fastsid.Po ./$(DEPDIR)/hardsid.Po \
 	./$(DEPDIR)/parsid.Po ./$(DEPDIR)/resid-dtv.Po \
-	./$(DEPDIR)/resid.Po ./$(DEPDIR)/sid-cmdline-options.Po \
+	./$(DEPDIR)/resid.Po ./$(DEPDIR)/residfp.Po \
+	./$(DEPDIR)/sid-cmdline-options.Po \
 	./$(DEPDIR)/sid-resources.Po ./$(DEPDIR)/sid-snapshot.Po \
 	./$(DEPDIR)/sid.Po ./$(DEPDIR)/usbsid.Po
 am__mv = mv -f
@@ -309,6 +310,11 @@ PROGRAM_PREFIX = @PROGRAM_PREFIX@
 PROGRAM_SUFFIX = @PROGRAM_SUFFIX@
 RANLIB = @RANLIB@
 RESIDDTVSUB = @RESIDDTVSUB@
+RESIDFPSUB = @RESIDFPSUB@
+RESIDFP_DEP = @RESIDFP_DEP@
+RESIDFP_DIR = @RESIDFP_DIR@
+RESIDFP_INCLUDES = @RESIDFP_INCLUDES@
+RESIDFP_LIBS = @RESIDFP_LIBS@
 RESIDSUB = @RESIDSUB@
 RESID_DEP = @RESID_DEP@
 RESID_DIR = @RESID_DIR@
@@ -440,10 +446,12 @@ SUFFIXES = .def
 AM_CPPFLAGS = \
 	@VICE_CPPFLAGS@ \
 	@ARCH_INCLUDES@ \
+	@RESIDFP_INCLUDES@ \
 	@RESID_INCLUDES@ \
 	@RESID_DTV_INCLUDES@ \
 	-I$(top_builddir)/src \
 	-I$(top_srcdir)/src \
+	-I$(top_srcdir)/src/lib/libresidfp/src/ \
 	-I$(top_srcdir)/src/joyport
 
 AM_CFLAGS = @VICE_CFLAGS@
@@ -457,6 +465,8 @@ libsid_a_SOURCES = \
 	hardsid.c \
 	parsid.c \
 	usbsid.c \
+	residfp.cc \
+	residfp.h \
 	sid-cmdline-options.c \
 	sid-cmdline-options.h \
 	sid-resources.c \
@@ -540,6 +550,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/parsid.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/resid-dtv.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/resid.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/residfp.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sid-cmdline-options.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sid-resources.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sid-snapshot.Po@am__quote@ # am--include-marker
@@ -709,6 +720,7 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/parsid.Po
 	-rm -f ./$(DEPDIR)/resid-dtv.Po
 	-rm -f ./$(DEPDIR)/resid.Po
+	-rm -f ./$(DEPDIR)/residfp.Po
 	-rm -f ./$(DEPDIR)/sid-cmdline-options.Po
 	-rm -f ./$(DEPDIR)/sid-resources.Po
 	-rm -f ./$(DEPDIR)/sid-snapshot.Po
@@ -765,6 +777,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/parsid.Po
 	-rm -f ./$(DEPDIR)/resid-dtv.Po
 	-rm -f ./$(DEPDIR)/resid.Po
+	-rm -f ./$(DEPDIR)/residfp.Po
 	-rm -f ./$(DEPDIR)/sid-cmdline-options.Po
 	-rm -f ./$(DEPDIR)/sid-resources.Po
 	-rm -f ./$(DEPDIR)/sid-snapshot.Po

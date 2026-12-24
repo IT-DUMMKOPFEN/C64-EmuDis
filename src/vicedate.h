@@ -37,6 +37,6 @@
 #define VICEDATE_MONTH_SHORT "Dec"
 #define VICEDATE_MONTH_LONG "December"
 
-#define VICEDATE_YEAR 2025
-#define VICEDATE_YEAR_STR "2025"
+#define VICEDATE_YEAR 2026
+#define VICEDATE_YEAR_STR "2026"
 #endif

@@ -40,7 +40,7 @@
 
 static const char *help_text =
     H1("C64-EmuDis Help")
-    P("C64-EmuDis is a Commodore 64 emulator based on <b>VICE 3.10</b>. Everything VICE can do is "
+    P("C64-EmuDis is a Commodore 64 emulator based on <b>VICE 3.11</b>. Everything VICE can do is "
       "still there - all settings, the monitor, cartridges, disk drives, printers, joysticks and so "
       "on. On top of that C64-EmuDis adds tools for looking inside the machine. They live in the "
       "<b>Tools</b> menu.")
@@ -305,7 +305,7 @@ static char *about_text(void)
           "without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.")
 
         H2("Used resources and their licenses")
-        LI("<b>VICE 3.10</b> - The VICE Team, vice-emu.sourceforge.io - GPL-2.0-or-later")
+        LI("<b>VICE 3.11</b> - The VICE Team, vice-emu.sourceforge.io - GPL-2.0-or-later")
         LI("<b>reSID</b> (SID emulation) - Dag Lem - GPL-2.0-or-later")
         LI("<b>Commodore ROM images</b> (KERNAL, BASIC, character ROM, drive DOS ROMs) - "
            "© Commodore Business Machines, distributed as part of VICE")

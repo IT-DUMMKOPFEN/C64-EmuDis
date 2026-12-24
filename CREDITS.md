@@ -1,14 +1,14 @@
 # Credits and licenses
 
 ## C64-EmuDis
-- Version 0.9, © 2026 **IT-Dummkopfen** - GPL-2.0-or-later
+- Version 1.0, © 2026 **IT-Dummkopfen** - GPL-2.0-or-later
 - https://github.com/IT-DUMMKOPFEN/C64-EmuDis
 
 ## Used components
 
 | Component | Author / origin | License |
 |-----------|-----------------|---------|
-| VICE 3.10 | The VICE Team, https://vice-emu.sourceforge.io | GPL-2.0-or-later |
+| VICE 3.11 | The VICE Team, https://vice-emu.sourceforge.io | GPL-2.0-or-later |
 | reSID (SID emulation, part of VICE) | Dag Lem | GPL-2.0-or-later |
 | Commodore ROM images (KERNAL, BASIC, character ROM, drive DOS) | © Commodore Business Machines, distributed with VICE | proprietary, redistributed as part of VICE |
 | GTK 3, GLib, Pango, GdkPixbuf, ATK | The GNOME Project | LGPL-2.1-or-later |

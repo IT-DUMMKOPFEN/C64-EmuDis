@@ -1,7 +1,7 @@
 /** \file   emudis_version.h
  * \brief   C64-EmuDis product name, version and author
  *
- * C64-EmuDis is a Commodore 64 emulator based on VICE 3.10.
+ * C64-EmuDis is a Commodore 64 emulator based on VICE 3.11.
  */
 
 /*
@@ -23,14 +23,14 @@
 #define EMUDIS_VERSION_H
 
 #define EMUDIS_NAME         "C64-EmuDis"
-#define EMUDIS_VERSION      "0.9"
+#define EMUDIS_VERSION      "1.0"
 #define EMUDIS_AUTHOR       "IT-Dummkopfen"
 #define EMUDIS_YEAR         "2026"
 #define EMUDIS_URL          "https://github.com/IT-DUMMKOPFEN/C64-EmuDis"
-#define EMUDIS_VICE_BASE    "VICE 3.10"
+#define EMUDIS_VICE_BASE    "VICE 3.11"
 #define EMUDIS_LICENSE      "GNU General Public License v2.0 or later"
 
-/** \brief  Window title: "C64-EmuDis 0.9" */
+/** \brief  Window title: "C64-EmuDis 1.0" */
 #define EMUDIS_TITLE        EMUDIS_NAME " " EMUDIS_VERSION
 
 #endif

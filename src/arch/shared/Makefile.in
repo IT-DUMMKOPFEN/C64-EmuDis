@@ -172,6 +172,8 @@ am__libarchdep_a_SOURCES_DIST = archdep_access.c archdep_boot_path.c \
 	archdep_real_path.c archdep_remove.c archdep_rename.c \
 	archdep_require_vkbd.c archdep_rmdir.c \
 	archdep_rtc_get_centisecond.c archdep_sanitize_filename.c \
+	archdep_serial_control_close.c archdep_serial_control_list.c \
+	archdep_serial_control_open.c archdep_serial_control_set.c \
 	archdep_set_current_drive.c archdep_set_openmp_wait_policy.c \
 	archdep_signals.c archdep_sleep.c archdep_socketpeek.c \
 	archdep_sound.c archdep_spawn.c archdep_startup_log_error.c \
@@ -237,6 +239,10 @@ am_libarchdep_a_OBJECTS = archdep_access.$(OBJEXT) \
 	archdep_rename.$(OBJEXT) archdep_require_vkbd.$(OBJEXT) \
 	archdep_rmdir.$(OBJEXT) archdep_rtc_get_centisecond.$(OBJEXT) \
 	archdep_sanitize_filename.$(OBJEXT) \
+	archdep_serial_control_close.$(OBJEXT) \
+	archdep_serial_control_list.$(OBJEXT) \
+	archdep_serial_control_open.$(OBJEXT) \
+	archdep_serial_control_set.$(OBJEXT) \
 	archdep_set_current_drive.$(OBJEXT) \
 	archdep_set_openmp_wait_policy.$(OBJEXT) \
 	archdep_signals.$(OBJEXT) archdep_sleep.$(OBJEXT) \
@@ -332,6 +338,10 @@ am__depfiles_remade = ./$(DEPDIR)/archdep_access.Po \
 	./$(DEPDIR)/archdep_rmdir.Po \
 	./$(DEPDIR)/archdep_rtc_get_centisecond.Po \
 	./$(DEPDIR)/archdep_sanitize_filename.Po \
+	./$(DEPDIR)/archdep_serial_control_close.Po \
+	./$(DEPDIR)/archdep_serial_control_list.Po \
+	./$(DEPDIR)/archdep_serial_control_open.Po \
+	./$(DEPDIR)/archdep_serial_control_set.Po \
 	./$(DEPDIR)/archdep_set_current_drive.Po \
 	./$(DEPDIR)/archdep_set_openmp_wait_policy.Po \
 	./$(DEPDIR)/archdep_signals.Po ./$(DEPDIR)/archdep_sleep.Po \
@@ -554,6 +564,11 @@ PROGRAM_PREFIX = @PROGRAM_PREFIX@
 PROGRAM_SUFFIX = @PROGRAM_SUFFIX@
 RANLIB = @RANLIB@
 RESIDDTVSUB = @RESIDDTVSUB@
+RESIDFPSUB = @RESIDFPSUB@
+RESIDFP_DEP = @RESIDFP_DEP@
+RESIDFP_DIR = @RESIDFP_DIR@
+RESIDFP_INCLUDES = @RESIDFP_INCLUDES@
+RESIDFP_LIBS = @RESIDFP_LIBS@
 RESIDSUB = @RESIDSUB@
 RESID_DEP = @RESID_DEP@
 RESID_DIR = @RESID_DIR@
@@ -737,6 +752,8 @@ libarchdep_a_SOURCES = archdep_access.c archdep_boot_path.c \
 	archdep_real_path.c archdep_remove.c archdep_rename.c \
 	archdep_require_vkbd.c archdep_rmdir.c \
 	archdep_rtc_get_centisecond.c archdep_sanitize_filename.c \
+	archdep_serial_control_close.c archdep_serial_control_list.c \
+	archdep_serial_control_open.c archdep_serial_control_set.c \
 	archdep_set_current_drive.c archdep_set_openmp_wait_policy.c \
 	archdep_signals.c archdep_sleep.c archdep_socketpeek.c \
 	archdep_sound.c archdep_spawn.c archdep_startup_log_error.c \
@@ -781,17 +798,19 @@ EXTRA_DIST = archapi.h archdep_access.h archdep_beos.h \
 	archdep_rawnet_capability.h archdep_real_path.h \
 	archdep_remove.h archdep_rename.h archdep_require_vkbd.h \
 	archdep_rmdir.h archdep_rtc_get_centisecond.h \
-	archdep_sanitize_filename.h archdep_set_current_drive.h \
-	archdep_set_openmp_wait_policy.h archdep_signals.h \
-	archdep_sleep.h archdep_socketpeek.h archdep_sound.h \
-	archdep_spawn.h archdep_startup_log_error.h archdep_stat.h \
-	archdep_tick.h archdep_tmpnam.h archdep_unix.h archdep_unix.h \
-	archdep_user_cache_path.h archdep_user_config_path.h \
-	archdep_user_state_path.h archdep_usleep.h archdep_win32.h \
-	archdep_xdg.h console_none.c console_unix.c coproc.h \
-	dynlib-unix.c dynlib-win32.c macOS-common-runtime.sh \
-	macOS-launcher.sh macOS-redirect-launcher.applescript \
-	macOS-util.h macOS-wrap-ar.sh macOS-wrap-ranlib.sh \
+	archdep_sanitize_filename.h archdep_serial_control.h \
+	archdep_serial_control_close.h archdep_serial_control_list.h \
+	archdep_serial_control_open.h archdep_serial_control_set.h \
+	archdep_set_current_drive.h archdep_set_openmp_wait_policy.h \
+	archdep_signals.h archdep_sleep.h archdep_socketpeek.h \
+	archdep_sound.h archdep_spawn.h archdep_startup_log_error.h \
+	archdep_stat.h archdep_tick.h archdep_tmpnam.h archdep_unix.h \
+	archdep_unix.h archdep_user_cache_path.h \
+	archdep_user_config_path.h archdep_user_state_path.h \
+	archdep_usleep.h archdep_win32.h archdep_xdg.h console_none.c \
+	console_unix.c coproc.h dynlib-unix.c dynlib-win32.c \
+	macOS-common-runtime.sh macOS-launcher.sh \
+	macOS-redirect-launcher.applescript macOS-util.h \
 	make-bindist_osx.sh make_bindist_win32.sh rawnetarch.h \
 	rawnetarch_win32.c rs232-unix-dev.c rs232-win32-dev.c \
 	uiactions.h README-bindist.txt $(am__append_7)
@@ -917,6 +936,10 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_rmdir.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_rtc_get_centisecond.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_sanitize_filename.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_serial_control_close.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_serial_control_list.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_serial_control_open.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_serial_control_set.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_set_current_drive.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_set_openmp_wait_policy.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/archdep_signals.Po@am__quote@ # am--include-marker
@@ -1243,6 +1266,10 @@ distclean: distclean-recursive
 	-rm -f ./$(DEPDIR)/archdep_rmdir.Po
 	-rm -f ./$(DEPDIR)/archdep_rtc_get_centisecond.Po
 	-rm -f ./$(DEPDIR)/archdep_sanitize_filename.Po
+	-rm -f ./$(DEPDIR)/archdep_serial_control_close.Po
+	-rm -f ./$(DEPDIR)/archdep_serial_control_list.Po
+	-rm -f ./$(DEPDIR)/archdep_serial_control_open.Po
+	-rm -f ./$(DEPDIR)/archdep_serial_control_set.Po
 	-rm -f ./$(DEPDIR)/archdep_set_current_drive.Po
 	-rm -f ./$(DEPDIR)/archdep_set_openmp_wait_policy.Po
 	-rm -f ./$(DEPDIR)/archdep_signals.Po
@@ -1382,6 +1409,10 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f ./$(DEPDIR)/archdep_rmdir.Po
 	-rm -f ./$(DEPDIR)/archdep_rtc_get_centisecond.Po
 	-rm -f ./$(DEPDIR)/archdep_sanitize_filename.Po
+	-rm -f ./$(DEPDIR)/archdep_serial_control_close.Po
+	-rm -f ./$(DEPDIR)/archdep_serial_control_list.Po
+	-rm -f ./$(DEPDIR)/archdep_serial_control_open.Po
+	-rm -f ./$(DEPDIR)/archdep_serial_control_set.Po
 	-rm -f ./$(DEPDIR)/archdep_set_current_drive.Po
 	-rm -f ./$(DEPDIR)/archdep_set_openmp_wait_policy.Po
 	-rm -f ./$(DEPDIR)/archdep_signals.Po

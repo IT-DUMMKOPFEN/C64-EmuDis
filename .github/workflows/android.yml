@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Add the APK to the GitHub release with this tag (e.g. v0.9), empty = no release'
+        description: 'Add the APK to the GitHub release with this tag (e.g. v1.0), empty = no release'
         required: false
         default: ''
 

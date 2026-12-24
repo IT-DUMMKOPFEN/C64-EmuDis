@@ -55,6 +55,7 @@
 #include "emudis_hooks.h"
 #include "maincpu.h"
 #include "mem.h"
+#include "mem_bank_dynamic.h"
 #include "monitor.h"
 #include "monitor_network.h"
 #include "monitor_binary.h"
@@ -78,13 +79,13 @@
 #include "vsync.h"
 #include "zfile.h"
 
-/* #define DEBUGMACHINE */
+/* #define DEBUG_MACHINE */
 
 #ifndef EXIT_SUCCESS
 #define EXIT_SUCCESS 0
 #endif
 
-#ifdef DEBUGMACHINE
+#ifdef DEBUG_MACHINE
 #define DBG(x) log_printf x
 #else
 #define DBG(x)
@@ -283,6 +284,7 @@ void machine_reset(void)
         /* kick off any requested autostart */
         initcmdline_check_attach();
     }
+    DBG(("machine_reset maincpu_clk: %ld", maincpu_clk));
 }
 
 void machine_maincpu_init(void)
@@ -400,6 +402,7 @@ void machine_shutdown(void)
     keyboard_shutdown();
 
     monitor_shutdown();
+    mem_bank_dynamic_shutdown();
 
     console_close_all();
 

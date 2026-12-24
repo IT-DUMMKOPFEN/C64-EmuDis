@@ -1,12 +1,16 @@
-# C64-EmuDis changes to VICE 3.10
+# C64-EmuDis changes to VICE 3.11
 
-C64-EmuDis is a modified version of VICE 3.10 (GPL-2.0-or-later). As required by the GPL, this file
-lists all files that were changed or added and why. All changes: 2026-10-24, IT-Dummkopfen.
+C64-EmuDis is a modified version of VICE 3.11 (GPL-2.0-or-later). As required by the GPL, this file
+lists all files that were changed or added and why. All changes: 2026-10-24 to 2026-12-24, IT-Dummkopfen.
+
+C64-EmuDis 1.0 (2026-12-24) moved from VICE 3.10 to VICE 3.11: all changes below were carried over
+onto the VICE 3.11 sources (`src/monitor/mon_lex.c`/`mon_parse.c` are generated again by flex/bison
+from the VICE 3.11 grammar).
 
 ## New files
 | File | Purpose |
 |------|---------|
-| `src/emudis_version.h` | product name, version 0.5b, author |
+| `src/emudis_version.h` | product name, version, author |
 | `src/arch/gtk3/emudis.h`, `emudis_common.c` | shared helpers (memory access, VIC-II state, colours, dialogs, heuristics) |
 | `src/arch/gtk3/emudis_memview.c` | live memory viewer |
 | `src/arch/gtk3/emudis_fontsearch.c` | font finder |

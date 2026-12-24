@@ -119,14 +119,14 @@ am_libmonitor_a_OBJECTS = asm6502.$(OBJEXT) asm6502dtv.$(OBJEXT) \
 	mon_assemble65816.$(OBJEXT) mon_assemble6809.$(OBJEXT) \
 	mon_assemblez80.$(OBJEXT) mon_breakpoint.$(OBJEXT) \
 	mon_command.$(OBJEXT) mon_disassemble.$(OBJEXT) \
-	mon_drive.$(OBJEXT) mon_file.$(OBJEXT) mon_memmap.$(OBJEXT) \
-	mon_memory.$(OBJEXT) mon_profile.$(OBJEXT) \
-	mon_register6502.$(OBJEXT) mon_register6502dtv.$(OBJEXT) \
-	mon_register6809.$(OBJEXT) mon_registerR65C02.$(OBJEXT) \
-	mon_register65816.$(OBJEXT) mon_registerz80.$(OBJEXT) \
-	mon_register.$(OBJEXT) mon_util.$(OBJEXT) mon_lex.$(OBJEXT) \
-	monitor.$(OBJEXT) monitor_network.$(OBJEXT) \
-	monitor_binary.$(OBJEXT)
+	mon_drive.$(OBJEXT) mon_file.$(OBJEXT) mon_input.$(OBJEXT) \
+	mon_memmap.$(OBJEXT) mon_memory.$(OBJEXT) \
+	mon_profile.$(OBJEXT) mon_register6502.$(OBJEXT) \
+	mon_register6502dtv.$(OBJEXT) mon_register6809.$(OBJEXT) \
+	mon_registerR65C02.$(OBJEXT) mon_register65816.$(OBJEXT) \
+	mon_registerz80.$(OBJEXT) mon_register.$(OBJEXT) \
+	mon_util.$(OBJEXT) mon_lex.$(OBJEXT) monitor.$(OBJEXT) \
+	monitor_network.$(OBJEXT) monitor_binary.$(OBJEXT)
 libmonitor_a_OBJECTS = $(am_libmonitor_a_OBJECTS)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
@@ -153,10 +153,10 @@ am__depfiles_remade = ./$(DEPDIR)/asm6502.Po ./$(DEPDIR)/asm6502dtv.Po \
 	./$(DEPDIR)/mon_assemblez80.Po ./$(DEPDIR)/mon_breakpoint.Po \
 	./$(DEPDIR)/mon_command.Po ./$(DEPDIR)/mon_disassemble.Po \
 	./$(DEPDIR)/mon_drive.Po ./$(DEPDIR)/mon_file.Po \
-	./$(DEPDIR)/mon_lex.Po ./$(DEPDIR)/mon_memmap.Po \
-	./$(DEPDIR)/mon_memory.Po ./$(DEPDIR)/mon_parse.Po \
-	./$(DEPDIR)/mon_profile.Po ./$(DEPDIR)/mon_register.Po \
-	./$(DEPDIR)/mon_register6502.Po \
+	./$(DEPDIR)/mon_input.Po ./$(DEPDIR)/mon_lex.Po \
+	./$(DEPDIR)/mon_memmap.Po ./$(DEPDIR)/mon_memory.Po \
+	./$(DEPDIR)/mon_parse.Po ./$(DEPDIR)/mon_profile.Po \
+	./$(DEPDIR)/mon_register.Po ./$(DEPDIR)/mon_register6502.Po \
 	./$(DEPDIR)/mon_register6502dtv.Po \
 	./$(DEPDIR)/mon_register65816.Po \
 	./$(DEPDIR)/mon_register6809.Po \
@@ -327,6 +327,11 @@ PROGRAM_PREFIX = @PROGRAM_PREFIX@
 PROGRAM_SUFFIX = @PROGRAM_SUFFIX@
 RANLIB = @RANLIB@
 RESIDDTVSUB = @RESIDDTVSUB@
+RESIDFPSUB = @RESIDFPSUB@
+RESIDFP_DEP = @RESIDFP_DEP@
+RESIDFP_DIR = @RESIDFP_DIR@
+RESIDFP_INCLUDES = @RESIDFP_INCLUDES@
+RESIDFP_LIBS = @RESIDFP_LIBS@
 RESIDSUB = @RESIDSUB@
 RESID_DEP = @RESID_DEP@
 RESID_DIR = @RESID_DIR@
@@ -496,6 +501,8 @@ libmonitor_a_SOURCES = \
 	mon_drive.h \
 	mon_file.c \
 	mon_file.h \
+	mon_input.c \
+	mon_input.h \
 	mon_memmap.c \
 	mon_memmap.h \
 	mon_memory.c \
@@ -586,6 +593,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mon_disassemble.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mon_drive.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mon_file.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mon_input.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mon_lex.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mon_memmap.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/mon_memory.Po@am__quote@ # am--include-marker
@@ -774,6 +782,7 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/mon_disassemble.Po
 	-rm -f ./$(DEPDIR)/mon_drive.Po
 	-rm -f ./$(DEPDIR)/mon_file.Po
+	-rm -f ./$(DEPDIR)/mon_input.Po
 	-rm -f ./$(DEPDIR)/mon_lex.Po
 	-rm -f ./$(DEPDIR)/mon_memmap.Po
 	-rm -f ./$(DEPDIR)/mon_memory.Po
@@ -851,6 +860,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/mon_disassemble.Po
 	-rm -f ./$(DEPDIR)/mon_drive.Po
 	-rm -f ./$(DEPDIR)/mon_file.Po
+	-rm -f ./$(DEPDIR)/mon_input.Po
 	-rm -f ./$(DEPDIR)/mon_lex.Po
 	-rm -f ./$(DEPDIR)/mon_memmap.Po
 	-rm -f ./$(DEPDIR)/mon_memory.Po

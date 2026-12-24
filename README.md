@@ -1,7 +1,7 @@
 # C64-EmuDis
 
-**C64-EmuDis 0.9** is a Commodore 64 emulator for **Windows 11, macOS (Apple Silicon) and Linux**.
-It is based on [VICE 3.10](https://vice-emu.sourceforge.io/) and keeps every VICE feature and
+**C64-EmuDis 1.0** is a Commodore 64 emulator for **Windows 11, macOS (Apple Silicon) and Linux**.
+It is based on [VICE 3.11](https://vice-emu.sourceforge.io/) and keeps every VICE feature and
 setting, and it adds tools for looking inside the running machine.
 
 Author: **IT-Dummkopfen** · License: **GPL-2.0-or-later** (see [Why GPL?](#license))
@@ -11,7 +11,7 @@ Author: **IT-Dummkopfen** · License: **GPL-2.0-or-later** (see [Why GPL?](#lice
 ## Features
 
 ### Everything from VICE
-- Accurate C64 emulation (x64sc core): VIC-II, SID (reSID), CIAs, 1541/1571/1581 drives,
+- Accurate C64 emulation (x64sc core): VIC-II, SID (reSID and reSIDfp), CIAs, 1541/1571/1581 drives,
   datasette, cartridges, REU, printers, joysticks, mice, paddles, RS232, ...
 - All VICE settings under *Preferences → Settings*
 - VICE monitor with breakpoints and the classic line assembler (`a c000`)
@@ -48,11 +48,11 @@ Ready-to-run builds for all three platforms are produced by GitHub Actions
 
 | Platform | File | Notes |
 |----------|------|-------|
-| Windows 10/11 (x64) | `C64-EmuDis-0.9-windows-x64.zip` | unzip, start `bin\C64-EmuDis.exe`; ffmpeg included |
-| macOS 12+ (Apple Silicon) | `C64-EmuDis-0.9-macos-arm64.dmg` | drag to Applications; first start: right-click → *Open* (not notarized); ffmpeg included |
-| Linux (x86_64) | `C64-EmuDis-0.9-linux-x86_64.AppImage` | **recommended**: `chmod +x` and start it; GTK 3, GLEW and ffmpeg included |
-| Linux (x86_64) | `C64-EmuDis-0.9-linux-x86_64.tar.gz` | small portable folder: extract, run `./C64-EmuDis`; needs GTK 3, GLEW and `ffmpeg` (for video) from your distribution |
-| Android 7+ | `C64-EmuDis-0.9-android.apk` | **test version**: install the APK (allow "unknown apps"); touch keyboard (KEYS, top left), touch joystick for port 1 or 2 (PORT), LOAD for disk/tape/PRG files, MENU for the VICE menu |
+| Windows 10/11 (x64) | `C64-EmuDis-1.0-windows-x64.zip` | unzip, start `bin\C64-EmuDis.exe`; ffmpeg included |
+| macOS 12+ (Apple Silicon) | `C64-EmuDis-1.0-macos-arm64.dmg` | drag to Applications; first start: right-click → *Open* (not notarized); ffmpeg included |
+| Linux (x86_64) | `C64-EmuDis-1.0-linux-x86_64.AppImage` | **recommended**: `chmod +x` and start it; GTK 3, GLEW and ffmpeg included |
+| Linux (x86_64) | `C64-EmuDis-1.0-linux-x86_64.tar.gz` | small portable folder: extract, run `./C64-EmuDis`; needs GTK 3, GLEW and `ffmpeg` (for video) from your distribution |
+| Android 7+ | `C64-EmuDis-1.0-android.apk` | **test version**: install the APK (allow "unknown apps"); touch keyboard (KEYS, top left), touch joystick for port 1 or 2 (PORT), LOAD for disk/tape/PRG files, MENU for the VICE menu |
 
 If the emulator screen stays white or black (typical for virtual machines such as Parallels on a
 Mac, VMware or VirtualBox), use the **software renderer**: *Tools → Software renderer*, the option
@@ -96,7 +96,7 @@ See [`.github/workflows/build.yml`](.github/workflows/build.yml) and
 | `src/emudis_version.h` | name, version, author |
 | `packaging/` | distribution scripts for Linux, Windows and macOS |
 | `android/`, `src/arch/sdl/emudis_sdl.c` | Android app (touch controls around VICE's SDL2 UI) |
-| everything else | VICE 3.10 (lightly modified, see [CHANGES-EMUDIS.md](CHANGES-EMUDIS.md)) |
+| everything else | VICE 3.11 (lightly modified, see [CHANGES-EMUDIS.md](CHANGES-EMUDIS.md)) |
 
 ---
 

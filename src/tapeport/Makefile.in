@@ -110,8 +110,10 @@ am__v_AR_0 = @echo "  AR      " $@;
 am__v_AR_1 = 
 libtapeport_a_AR = $(AR) $(ARFLAGS)
 libtapeport_a_LIBADD =
-am_libtapeport_a_OBJECTS = cp-clockf83.$(OBJEXT) \
-	dtl-basic-dongle.$(OBJEXT) sense-dongle.$(OBJEXT) \
+am_libtapeport_a_OBJECTS = cascom.$(OBJEXT) cascom_dsp.$(OBJEXT) \
+	cascom_hdlc.$(OBJEXT) cascom_nrzi.$(OBJEXT) \
+	cp-clockf83.$(OBJEXT) dtl-basic-dongle.$(OBJEXT) \
+	petspeed-dongle.$(OBJEXT) sense-dongle.$(OBJEXT) \
 	wordcraft-dongle.$(OBJEXT) tape_diag_586220_harness.$(OBJEXT) \
 	tapecart.$(OBJEXT) tapeport.$(OBJEXT)
 libtapeport_a_OBJECTS = $(am_libtapeport_a_OBJECTS)
@@ -130,8 +132,10 @@ am__v_at_1 =
 DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/src
 depcomp = $(SHELL) $(top_srcdir)/depcomp
 am__maybe_remake_depfiles = depfiles
-am__depfiles_remade = ./$(DEPDIR)/cp-clockf83.Po \
-	./$(DEPDIR)/dtl-basic-dongle.Po ./$(DEPDIR)/sense-dongle.Po \
+am__depfiles_remade = ./$(DEPDIR)/cascom.Po ./$(DEPDIR)/cascom_dsp.Po \
+	./$(DEPDIR)/cascom_hdlc.Po ./$(DEPDIR)/cascom_nrzi.Po \
+	./$(DEPDIR)/cp-clockf83.Po ./$(DEPDIR)/dtl-basic-dongle.Po \
+	./$(DEPDIR)/petspeed-dongle.Po ./$(DEPDIR)/sense-dongle.Po \
 	./$(DEPDIR)/tape_diag_586220_harness.Po \
 	./$(DEPDIR)/tapecart.Po ./$(DEPDIR)/tapeport.Po \
 	./$(DEPDIR)/wordcraft-dongle.Po
@@ -283,6 +287,11 @@ PROGRAM_PREFIX = @PROGRAM_PREFIX@
 PROGRAM_SUFFIX = @PROGRAM_SUFFIX@
 RANLIB = @RANLIB@
 RESIDDTVSUB = @RESIDDTVSUB@
+RESIDFPSUB = @RESIDFPSUB@
+RESIDFP_DEP = @RESIDFP_DEP@
+RESIDFP_DIR = @RESIDFP_DIR@
+RESIDFP_INCLUDES = @RESIDFP_INCLUDES@
+RESIDFP_LIBS = @RESIDFP_LIBS@
 RESIDSUB = @RESIDSUB@
 RESID_DEP = @RESID_DEP@
 RESID_DIR = @RESID_DIR@
@@ -420,10 +429,20 @@ AM_CXXFLAGS = @VICE_CXXFLAGS@
 AM_LDFLAGS = @VICE_LDFLAGS@
 noinst_LIBRARIES = libtapeport.a
 libtapeport_a_SOURCES = \
+	cascom.c \
+	cascom.h \
+	cascom_dsp.c \
+	cascom_dsp.h \
+	cascom_hdlc.c \
+	cascom_hdlc.h \
+	cascom_nrzi.c \
+	cascom_nrzi.h \
 	cp-clockf83.c \
 	cp-clockf83.h \
 	dtl-basic-dongle.c \
 	dtl-basic-dongle.h \
+	petspeed-dongle.c \
+	petspeed-dongle.h \
 	sense-dongle.c \
 	sense-dongle.h \
 	wordcraft-dongle.c \
@@ -484,8 +503,13 @@ mostlyclean-compile:
 distclean-compile:
 	-rm -f *.tab.c
 
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cascom.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cascom_dsp.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cascom_hdlc.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cascom_nrzi.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/cp-clockf83.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/dtl-basic-dongle.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/petspeed-dongle.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/sense-dongle.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/tape_diag_586220_harness.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/tapecart.Po@am__quote@ # am--include-marker
@@ -635,8 +659,13 @@ clean: clean-am
 clean-am: clean-generic clean-noinstLIBRARIES mostlyclean-am
 
 distclean: distclean-am
-		-rm -f ./$(DEPDIR)/cp-clockf83.Po
+		-rm -f ./$(DEPDIR)/cascom.Po
+	-rm -f ./$(DEPDIR)/cascom_dsp.Po
+	-rm -f ./$(DEPDIR)/cascom_hdlc.Po
+	-rm -f ./$(DEPDIR)/cascom_nrzi.Po
+	-rm -f ./$(DEPDIR)/cp-clockf83.Po
 	-rm -f ./$(DEPDIR)/dtl-basic-dongle.Po
+	-rm -f ./$(DEPDIR)/petspeed-dongle.Po
 	-rm -f ./$(DEPDIR)/sense-dongle.Po
 	-rm -f ./$(DEPDIR)/tape_diag_586220_harness.Po
 	-rm -f ./$(DEPDIR)/tapecart.Po
@@ -687,8 +716,13 @@ install-ps-am:
 installcheck-am:
 
 maintainer-clean: maintainer-clean-am
-		-rm -f ./$(DEPDIR)/cp-clockf83.Po
+		-rm -f ./$(DEPDIR)/cascom.Po
+	-rm -f ./$(DEPDIR)/cascom_dsp.Po
+	-rm -f ./$(DEPDIR)/cascom_hdlc.Po
+	-rm -f ./$(DEPDIR)/cascom_nrzi.Po
+	-rm -f ./$(DEPDIR)/cp-clockf83.Po
 	-rm -f ./$(DEPDIR)/dtl-basic-dongle.Po
+	-rm -f ./$(DEPDIR)/petspeed-dongle.Po
 	-rm -f ./$(DEPDIR)/sense-dongle.Po
 	-rm -f ./$(DEPDIR)/tape_diag_586220_harness.Po
 	-rm -f ./$(DEPDIR)/tapecart.Po
